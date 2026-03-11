@@ -1,0 +1,42 @@
+<mapper namespace="com.interview.mes.inventory.mapper.InventoryMapper">
+
+    <insert id="insertInventoryTxn">
+        INSERT INTO inventory_txn
+        (
+            txn_type,
+            item_id,
+            warehouse_code,
+            qty,
+            ref_type,
+            ref_id,
+            remark
+        )
+        VALUES
+        (
+            #{txnType},
+            #{itemId},
+            #{warehouseCode},
+            #{qty},
+            #{refType},
+            #{refId},
+            #{remark}
+        )
+    </insert>
+
+
+    <update id="increaseInventory">
+        INSERT INTO inventory (item_id, warehouse_code, qty)
+        VALUES (#{itemId}, #{warehouseCode}, #{qty})
+        ON DUPLICATE KEY UPDATE
+            qty = qty + #{qty}
+    </update>
+
+
+    <update id="decreaseInventory">
+        UPDATE inventory
+        SET qty = qty - #{qty}
+        WHERE item_id = #{itemId}
+        AND warehouse_code = #{warehouseCode}
+    </update>
+
+</mapper>

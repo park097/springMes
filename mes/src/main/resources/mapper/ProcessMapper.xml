@@ -1,0 +1,20 @@
+<mapper namespace="com.interview.mes.process.mapper.ProcessMapper">
+
+    <select id="findAll" resultType="com.interview.mes.process.vo.ProcessVO">
+
+        SELECT
+            process_id,
+            process_code,
+            process_name,
+            process_group,
+            display_seq,
+            qc_yn,
+            use_yn,
+            created_at,
+            updated_at
+        FROM process_master
+        ORDER BY display_seq
+
+    </select>
+
+</mapper>

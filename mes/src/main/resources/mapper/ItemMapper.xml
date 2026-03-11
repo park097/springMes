@@ -1,0 +1,22 @@
+<mapper namespace="com.interview.mes.item.mapper.ItemMapper">
+
+    <select id="findAll" resultType="com.interview.mes.item.vo.ItemVO">
+
+        SELECT
+            item_id,
+            item_code,
+            item_name,
+            spec,
+            item_account,
+            item_group,
+            unit,
+            safety_stock,
+            use_yn,
+            created_at,
+            updated_at
+        FROM item_master
+        ORDER BY item_id DESC
+
+    </select>
+
+</mapper>

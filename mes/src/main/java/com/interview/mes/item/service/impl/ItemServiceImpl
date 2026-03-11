@@ -1,0 +1,23 @@
+package com.interview.mes.item.service.impl;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.interview.mes.item.mapper.ItemMapper;
+import com.interview.mes.item.service.ItemService;
+import com.interview.mes.item.vo.ItemVO;
+
+@Service
+public class ItemServiceImpl implements ItemService {
+
+    @Autowired
+    private ItemMapper itemMapper;
+
+    @Override
+    public List<ItemVO> getItems() {
+        return itemMapper.findAll();
+    }
+
+}
