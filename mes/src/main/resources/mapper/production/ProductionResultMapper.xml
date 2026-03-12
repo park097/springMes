@@ -1,0 +1,30 @@
+<mapper namespace="com.interview.mes.production.mapper.ProductionResultMapper">
+
+    <insert id="insertProductionResult">
+
+        INSERT INTO production_result
+        (
+            order_id,
+            item_id,
+            process_id,
+            input_qty,
+            good_qty,
+            defect_qty,
+            result_date,
+            created_at
+        )
+        VALUES
+        (
+            #{orderId},
+            #{itemId},
+            #{processId},
+            #{inputQty},
+            #{goodQty},
+            #{defectQty},
+            NOW(),
+            NOW()
+        )
+
+    </insert>
+
+</mapper>
