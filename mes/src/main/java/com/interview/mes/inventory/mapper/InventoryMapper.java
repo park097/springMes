@@ -1,6 +1,9 @@
 package com.interview.mes.inventory.mapper;
 
+import java.util.List;
+
 import com.interview.mes.inventory.vo.InventoryTxnVO;
+import com.interview.mes.inventory.vo.InventoryVO;
 
 public interface InventoryMapper {
 
@@ -9,5 +12,7 @@ public interface InventoryMapper {
     void increaseInventory(Long itemId, String warehouseCode, Integer qty);
 
     void insertInventoryTxn(InventoryTxnVO vo);
+    
+    List<InventoryVO> selectInventoryList();
 
 }

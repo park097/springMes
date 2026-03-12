@@ -1,11 +1,15 @@
 package com.interview.mes.inventory.service.impl;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.interview.mes.inventory.mapper.InventoryMapper;
 import com.interview.mes.inventory.service.InventoryService;
 import com.interview.mes.inventory.vo.InventoryTxnVO;
+import com.interview.mes.inventory.vo.InventoryVO;
 
 @Service
 public class InventoryServiceImpl implements InventoryService {
@@ -14,6 +18,12 @@ public class InventoryServiceImpl implements InventoryService {
     private InventoryMapper inventoryMapper;
 
     @Override
+    public List<InventoryVO> getInventoryList() {
+        return inventoryMapper.selectInventoryList();
+    }
+
+    @Override
+    @Transactional
     public void inbound(Long itemId, String warehouseCode, int qty, String remark) {
 
         InventoryTxnVO txn = new InventoryTxnVO();
@@ -24,7 +34,7 @@ public class InventoryServiceImpl implements InventoryService {
         txn.setQty(qty);
         txn.setRemark(remark);
 
-        // 1 이력 저장
+        // 1 재고 이력 저장
         inventoryMapper.insertInventoryTxn(txn);
 
         // 2 재고 증가
@@ -32,6 +42,7 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
+    @Transactional
     public void outbound(Long itemId, String warehouseCode, int qty, String remark) {
 
         InventoryTxnVO txn = new InventoryTxnVO();
@@ -42,11 +53,10 @@ public class InventoryServiceImpl implements InventoryService {
         txn.setQty(qty);
         txn.setRemark(remark);
 
-        // 1 이력 저장
+        // 1 재고 이력 저장
         inventoryMapper.insertInventoryTxn(txn);
 
         // 2 재고 차감
         inventoryMapper.decreaseInventory(itemId, warehouseCode, qty);
     }
-
 }

@@ -38,5 +38,35 @@
         WHERE item_id = #{itemId}
         AND warehouse_code = #{warehouseCode}
     </update>
+    
+        <!-- 재고 조회 -->
+    <select id="selectInventoryList"
+            resultType="com.interview.mes.inventory.vo.InventoryVO">
+
+		<![CDATA[
+		
+		    SELECT
+		        i.item_id,
+		        m.item_code,
+		        m.item_name,
+		        i.warehouse_code,
+		        i.qty,
+		        m.safety_stock,
+		
+		        CASE
+		            WHEN i.qty < m.safety_stock THEN 'Y'
+		            ELSE 'N'
+		        END AS shortageYn
+		
+		    FROM inventory i
+		    JOIN item_master m
+		      ON i.item_id = m.item_id
+		
+		    ORDER BY m.item_code
+		
+		]]>
+
+    </select>
 
 </mapper>
+
