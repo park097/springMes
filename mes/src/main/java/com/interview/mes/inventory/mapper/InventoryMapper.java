@@ -4,9 +4,10 @@ import com.interview.mes.inventory.vo.InventoryTxnVO;
 
 public interface InventoryMapper {
 
-    void insertInventoryTxn(InventoryTxnVO txn);
+    void decreaseInventory(Long itemId, String warehouseCode, Integer qty);
 
-    void increaseInventory(Long itemId, String warehouseCode, int qty);
+    void increaseInventory(Long itemId, String warehouseCode, Integer qty);
 
-    void decreaseInventory(Long itemId, String warehouseCode, int qty);
+    void insertInventoryTxn(InventoryTxnVO vo);
+
 }
